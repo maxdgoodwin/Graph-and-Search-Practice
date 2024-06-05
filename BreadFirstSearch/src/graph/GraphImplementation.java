@@ -112,7 +112,7 @@ public class GraphImplementation{
        	found = traverse(current, found);
        	for (int i = 0; i < found.size(); i++) {
        		int y = -1;
-       		while (y < 0) {
+       		while (y <= 0) {
        			y = rand.nextInt(9);
        			//There's probably a more efficient way of checking this
        			for (int j = 0; j < found.size(); j++) {
