@@ -108,7 +108,7 @@ public class GraphImplementation{
         for (Vertex v : ourGraph.getNodes()) {
         	found.add(v);
         }
-        Vertex current = vertices.get(0);
+        Vertex current = vertices.get(rand.nextInt(vSize));
        	found = traverse(current, found);
        	for (int i = 0; i < found.size(); i++) {
        		int y = -1;
@@ -121,7 +121,8 @@ public class GraphImplementation{
        				}
        			}
        		}
-       		ourGraph.AddEdge(found.get(i), vertices.get(y), i);
+       		ourGraph.AddEdge(found.get(i), vertices.get(y), rand.nextInt(20));
+            //found = traverse(found.get(i), found);
        	}
         ourGraph.printGraph();
     }
