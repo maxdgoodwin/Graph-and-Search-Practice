@@ -1,3 +1,7 @@
 ## (6/6/2024) ways to make graph generation better
 - run traverse on point that is being connected to all found nodes so that any nodes connected to it will be recognized as connected as well
 - make anchor point for initial checking random
+
+## (6/7/2024) update on better graph generation
+- anchor point is not random
+- for some reason if traverse is run on point it can result in a node with no connections, further inspection is required and relevant code has been commented out on line 125 to maintain functionality.
