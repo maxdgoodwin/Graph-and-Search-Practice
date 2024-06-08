@@ -100,8 +100,8 @@ public class GraphImplementation{
         	for (int j = 0; j < vertices.size(); j++) {
         		forUse.add(vertices.get(j));
         	}
-        	Vertex x = forUse.remove(rand.nextInt(9));
-        	Vertex y = forUse.get(rand.nextInt(8));
+        	Vertex x = forUse.remove(rand.nextInt(10));
+        	Vertex y = forUse.get(rand.nextInt(9));
         	ourGraph.AddEdge(x, y, rand.nextInt(20));
         }
         LinkedList<Vertex> found = new LinkedList<Vertex>();
@@ -122,7 +122,8 @@ public class GraphImplementation{
        			}
        		}
        		ourGraph.AddEdge(found.get(i), vertices.get(y), rand.nextInt(20));
-            //found = traverse(found.get(i), found);
+            found = traverse(found.get(i), found);
+            i--;
        	}
         ourGraph.printGraph();
     }
