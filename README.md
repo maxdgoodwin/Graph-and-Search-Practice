@@ -3,5 +3,10 @@
 - make anchor point for initial checking random
 
 ## (6/7/2024) update on better graph generation
-- anchor point is not random
+- anchor point is now random
 - for some reason if traverse is run on point it can result in a node with no connections, further inspection is required and relevant code has been commented out on line 125 to maintain functionality.
+
+## (6/10/2024) implemented depth first search algorithm
+- comma on the end of print needs to be removed
+- perhaps implement something to add the total weight of the path
+- implement breadth first search next
