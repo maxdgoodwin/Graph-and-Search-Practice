@@ -126,6 +126,13 @@ public class GraphImplementation{
             i--;
        	}
         ourGraph.printGraph();
+        found.clear();
+        for (Vertex v : ourGraph.getNodes()) {
+        	found.add(v);
+        }
+        Vertex start = vertices.get(rand.nextInt(vSize));
+        LinkedList<Edge> edges = new LinkedList<Edge>();
+        System.out.print(depthFirstSearch(start, "Depth first path: ", found, edges));
     }
     
     public static LinkedList<Vertex> traverse(Vertex current, LinkedList<Vertex> found) {
@@ -137,5 +144,29 @@ public class GraphImplementation{
     		traverse(current.getEdges().get(i).getDestVertex(), found);
     	}
     	return found;
+    }
+
+    public static String depthFirstSearch(Vertex node, String path, LinkedList<Vertex> found, LinkedList<Edge> directions) {
+        if (found.isEmpty()) {
+            return path;
+        }
+        for (int i = 0; i < node.getEdges().size(); i++) {
+            if (!directions.contains(node.getEdges().get(i))) {
+                directions.add(node.getEdges().get(i));
+            }
+        }
+        path = path + node.getName() + ", ";
+        found.remove(node);
+        Edge next = directions.get(0);
+        for (Edge e : directions) {
+            if (found.contains(e.getDestVertex()) && e.getWeight() < next.getWeight()) {
+                next = e;
+            }
+            if (!found.contains(next.getDestVertex())) {
+                next = e;
+            }
+        }
+        directions.remove(next);
+        return depthFirstSearch(next.getDestVertex(), path, found, directions);
     }
 }
