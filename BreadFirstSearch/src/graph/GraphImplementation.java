@@ -3,6 +3,9 @@ package graph;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Random;
+import java.util.Queue;
+
+import javax.management.Query;
 
 class Vertex{
     private String name;
@@ -105,9 +108,7 @@ public class GraphImplementation{
         	ourGraph.AddEdge(x, y, rand.nextInt(20));
         }
         LinkedList<Vertex> found = new LinkedList<Vertex>();
-        for (Vertex v : ourGraph.getNodes()) {
-        	found.add(v);
-        }
+        resetFound(found, ourGraph);
         Vertex current = vertices.get(rand.nextInt(vSize));
        	found = traverse(current, found);
        	for (int i = 0; i < found.size(); i++) {
@@ -126,15 +127,20 @@ public class GraphImplementation{
             i--;
        	}
         ourGraph.printGraph();
+        resetFound(found, ourGraph);
+        Vertex start = vertices.get(rand.nextInt(vSize));
+        LinkedList<Edge> edges = new LinkedList<Edge>();
+        String path = depthFirstSearch(start, "Depth first path: ", found, edges);
+        System.out.print(path.substring(0, path.length() - 2));
+    }
+    
+    public static void resetFound(LinkedList<Vertex> found, Graph ourGraph) {
         found.clear();
         for (Vertex v : ourGraph.getNodes()) {
         	found.add(v);
         }
-        Vertex start = vertices.get(rand.nextInt(vSize));
-        LinkedList<Edge> edges = new LinkedList<Edge>();
-        System.out.print(depthFirstSearch(start, "Depth first path: ", found, edges));
     }
-    
+
     public static LinkedList<Vertex> traverse(Vertex current, LinkedList<Vertex> found) {
     	if (current.getEdges().isEmpty() || !found.contains(current)) {
     		return found;
@@ -168,5 +174,15 @@ public class GraphImplementation{
         }
         directions.remove(next);
         return depthFirstSearch(next.getDestVertex(), path, found, directions);
+    }
+
+    public static LinkedList<Vertex> breadthFirstSearch(Vertex current, Vertex end, Vertex parent, LinkedList<Edge> directions) {
+        return null;
+    }
+
+    public static void breadthFirstPathPrint(LinkedList<Vertex> path) {
+        for (int i = 0 ; i < path.size(); i++) {
+            System.out.print(path.get(i).getName());
+        }
     }
 }
