@@ -142,10 +142,10 @@ public class GraphImplementation{
         LinkedList<Edge> edges = new LinkedList<Edge>();
         String path = depthFirstSearch(start, "Depth first path: ", found, edges);
         System.out.print(path.substring(0, path.length() - 2) + "\n");
-        int beginning = rand.nextInt(vSize + 1);
+        int beginning = rand.nextInt(vSize) + 1;
         int ending = -1;
         while (ending <= 0) {
-            ending = rand.nextInt(vSize + 1);
+            ending = rand.nextInt(vSize) + 1;
             if (ending == beginning) {
                 ending = -1;
             }
@@ -236,7 +236,10 @@ public class GraphImplementation{
 
     public static void breadthFirstPathPrint(Stack<Vertex> path) {
         while (!path.empty()) {
-            System.out.print(path.pop().getName() + ", ");
+            System.out.print(path.pop().getName());
+            if (!path.empty()) {
+                System.out.print(", ");
+            }
         }
         System.out.print("\n");
     }
