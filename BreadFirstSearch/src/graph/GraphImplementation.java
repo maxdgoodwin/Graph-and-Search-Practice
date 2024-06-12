@@ -3,17 +3,19 @@ package graph;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Random;
+import java.util.Stack;
 import java.util.Queue;
 
-import javax.management.Query;
 
 class Vertex{
     private String name;
     private LinkedList<Edge> edgeList;
+    private Vertex parent;
 
     public Vertex(String name){
         this.name = name;
         edgeList = new LinkedList<>();
+        this.parent = null;
     }
 
     public String getName(){
@@ -22,6 +24,14 @@ class Vertex{
 
     public LinkedList<Edge> getEdges(){
         return edgeList;
+    }
+
+    public Vertex getParent() {
+        return parent;
+    }
+
+    public void changeParent(Vertex v) {
+        this.parent = v;
     }
 }
 
@@ -131,7 +141,26 @@ public class GraphImplementation{
         Vertex start = vertices.get(rand.nextInt(vSize));
         LinkedList<Edge> edges = new LinkedList<Edge>();
         String path = depthFirstSearch(start, "Depth first path: ", found, edges);
-        System.out.print(path.substring(0, path.length() - 2));
+        System.out.print(path.substring(0, path.length() - 2) + "\n");
+        int beginning = rand.nextInt(vSize + 1);
+        int ending = -1;
+        while (ending <= 0) {
+            ending = rand.nextInt(vSize + 1);
+            if (ending == beginning) {
+                ending = -1;
+            }
+        }
+        System.out.println("Breadth first search start point: " + beginning + ", Breadth first search end point: " + ending);
+        Vertex end = null;
+        start = null;
+        for (int i = 0; i < vertices.size(); i++) {
+            if (vertices.get(i).getName().equals(Integer.toString(beginning))) {
+                start = vertices.get(i);
+            } else if (vertices.get(i).getName().equals(Integer.toString(ending))) {
+                end = vertices.get(i);
+            }
+        }
+        breadthFirstPathPrint(breadthFirstSearch(start, end));
     }
     
     public static void resetFound(LinkedList<Vertex> found, Graph ourGraph) {
@@ -176,13 +205,39 @@ public class GraphImplementation{
         return depthFirstSearch(next.getDestVertex(), path, found, directions);
     }
 
-    public static LinkedList<Vertex> breadthFirstSearch(Vertex current, Vertex end, Vertex parent, LinkedList<Edge> directions) {
-        return null;
+    public static Stack<Vertex> breadthFirstSearch(Vertex current, Vertex end) {
+        Queue<Vertex> q = new LinkedList<Vertex>();
+        q.add(current);
+        LinkedList<Vertex> visited = new LinkedList<>();
+        visited.add(current);
+        Stack<Vertex> path = new Stack<Vertex>();
+        while (!q.isEmpty()) {
+            Vertex node = q.remove();
+            LinkedList<Edge> neighbors = node.getEdges();
+            for (Edge e: neighbors) {
+                if (e.getDestVertex() == end) {
+                    e.getDestVertex().changeParent(node);
+                    Vertex next = e.getDestVertex();
+                    while (next.getParent() != null) {
+                        path.add(next);
+                        next = next.getParent();
+                    }
+                    path.add(next);
+                    return path;
+                } else if (!visited.contains(e.getDestVertex())) {
+                    q.add(e.getDestVertex());
+                    visited.add(e.getDestVertex());
+                    e.getDestVertex().changeParent(node);
+                }
+            }
+        }
+        return path;
     }
 
-    public static void breadthFirstPathPrint(LinkedList<Vertex> path) {
-        for (int i = 0 ; i < path.size(); i++) {
-            System.out.print(path.get(i).getName());
+    public static void breadthFirstPathPrint(Stack<Vertex> path) {
+        while (!path.empty()) {
+            System.out.print(path.pop().getName() + ", ");
         }
+        System.out.print("\n");
     }
 }
