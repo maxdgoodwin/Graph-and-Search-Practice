@@ -124,7 +124,7 @@ public class GraphImplementation{
        	for (int i = 0; i < found.size(); i++) {
        		int y = -1;
        		while (y <= 0) {
-       			y = rand.nextInt(9);
+       			y = rand.nextInt(9) + 1;
        			//There's probably a more efficient way of checking this
        			for (int j = 0; j < found.size(); j++) {
        				if (found.get(j).getName() == Integer.toString(y)) {
