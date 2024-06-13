@@ -10,3 +10,6 @@
 - comma on the end of print needs to be removed
 - perhaps implement something to add the total weight of the path
 - implement breadth first search next
+
+## (6/12/2024) breadth first search algorithm fully implemented
+- for some reason depth first search will break at runtime sometimes (rare)
