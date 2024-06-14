@@ -6,7 +6,9 @@ import java.util.Random;
 import java.util.Stack;
 import java.util.Queue;
 
-
+/*
+ * object for vertices
+ */
 class Vertex{
     private String name;
     private LinkedList<Edge> edgeList;
@@ -35,6 +37,11 @@ class Vertex{
     }
 }
 
+/*
+ * class for edges, this is an undirected graph, in this implementation there will be two edge objects
+ * representing one connection between two vertices but they will have the same weight just pointing to
+ * one vertex or the other
+ */
 class Edge{
     private int weight;
     private Vertex destVertex;
@@ -60,6 +67,9 @@ class Edge{
     }
 }
 
+/*
+ * graph object
+ */
 class Graph{
     private HashSet<Vertex> nodes;
     
@@ -96,18 +106,25 @@ class Graph{
     }
 }
 
+/*
+ * class that actually runs
+ */
 public class GraphImplementation{
     public static void main(String[] args){
         Graph ourGraph = new Graph(); 
         Random rand = new Random();
         int vSize = 10;
         int eSize = rand.nextInt(10) + 9;
+
+        //populates the graph with vertices named 1 to however many specified and also documents them in a list
         LinkedList<Vertex> vertices = new LinkedList<Vertex>();
         for (int i = 0; i < vSize; i++) {
          	Vertex x = new Vertex(Integer.toString(i + 1));
         	ourGraph.AddVertex(x);
         	vertices.add(x);
         }
+
+        //randomly generates connections between all vertices based on the number of edges generated
         for (int i = 0; i < eSize; i++) {
         	LinkedList<Vertex> forUse = new LinkedList<Vertex>();
         	for (int j = 0; j < vertices.size(); j++) {
@@ -117,11 +134,18 @@ public class GraphImplementation{
         	Vertex y = forUse.get(rand.nextInt(vSize - 1));
         	ourGraph.AddEdge(x, y, rand.nextInt(20));
         }
+
+        //making a clone of the list of vertices so that connected values can be checked off
         LinkedList<Vertex> found = new LinkedList<Vertex>();
         resetFound(found, ourGraph);
+
+        //randomly picks an achor node and searches for all the nodes connected to it
         Vertex current = vertices.get(rand.nextInt(vSize));
        	found = traverse(current, found);
-       	for (int i = 0; i < found.size(); i++) {
+       	
+        //once all connected nodes have been removed from the list the remaining nodes in the list are connected to a random
+        //node that is deemed connected
+        for (int i = 0; i < found.size(); i++) {
        		int y = -1;
        		while (y <= 0) {
        			y = rand.nextInt(9) + 1;
@@ -133,6 +157,8 @@ public class GraphImplementation{
        			}
        		}
        		ourGraph.AddEdge(found.get(i), vertices.get(y), rand.nextInt(20));
+            
+            //running traverse on the node being connected so that all the nodes it is connected to will count as connected as well
             found = traverse(found.get(i), found);
             i--;
        	}
