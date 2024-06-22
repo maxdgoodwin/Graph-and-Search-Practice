@@ -78,6 +78,9 @@ class Graph{
     }
     
     public boolean AddEdge(Vertex v1, Vertex v2, int weight){
+        if (v1.equals(v2)) {
+            return false;
+        }
         for (int i = 0; i < v1.getEdges().size(); i++) {
         	if (v1.getEdges().get(i).getDestVertex().equals(v2)) {
         		return false;
@@ -114,7 +117,7 @@ public class GraphImplementation{
         Graph ourGraph = new Graph(); 
         Random rand = new Random();
         int vSize = 10;
-        int eSize = rand.nextInt(10) + 9;
+        int eSize = rand.nextInt(10) + vSize - 1;
 
         //populates the graph with vertices named 1 to however many specified and also documents them in a list
         LinkedList<Vertex> vertices = new LinkedList<Vertex>();
@@ -139,29 +142,36 @@ public class GraphImplementation{
         LinkedList<Vertex> found = new LinkedList<Vertex>();
         resetFound(found, ourGraph);
 
-        //randomly picks an achor node and searches for all the nodes connected to it
+        //randomly picks an anchor node and searches for all the nodes connected to it
         Vertex current = vertices.get(rand.nextInt(vSize));
-       	found = traverse(current, found);
+       	if (current.getEdges().isEmpty()) {
+               found.remove(current);
+        } else {
+            found = traverse(current, found);
+        }
+
        	
         //once all connected nodes have been removed from the list the remaining nodes in the list are connected to a random
         //node that is deemed connected
-        for (int i = 0; i < found.size(); i++) {
-       		int y = -1;
-       		while (y <= 0) {
-       			y = rand.nextInt(9) + 1;
-       			//There's probably a more efficient way of checking this
-       			for (int j = 0; j < found.size(); j++) {
-       				if (found.get(j).getName() == Integer.toString(y)) {
-       					y = -1;
-       				}
-       			}
-       		}
-       		ourGraph.AddEdge(found.get(i), vertices.get(y), rand.nextInt(20));
-            
-            //running traverse on the node being connected so that all the nodes it is connected to will count as connected as well
-            found = traverse(found.get(i), found);
-            i--;
-       	}
+        LinkedList<Vertex> inList = new LinkedList();
+        for (int i = 0; i < vertices.size(); i++) {
+            inList.add(vertices.get(i));
+        }
+        for (Vertex v : found) {
+            if (inList.contains(v)) {
+                inList.remove(v);
+            }
+        }
+        if (!inList.isEmpty()) {
+            for (int i = 0; i < found.size(); i++) {
+                Vertex y = inList.get(rand.nextInt(inList.size()));
+                ourGraph.AddEdge(found.get(i), y, rand.nextInt(20));
+
+                //running traverse on the node being connected so that all the nodes it is connected to will count as connected as well
+                found = traverse(found.get(i), found);
+                i--;
+            }
+        }
         ourGraph.printGraph();
         resetFound(found, ourGraph);
         Vertex start = vertices.get(rand.nextInt(vSize));
