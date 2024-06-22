@@ -94,7 +94,6 @@ class Graph{
     }
 
     public void printGraph(){
-        //I printed it like this. You can print it however you want though
         for(Vertex v : nodes){
             System.out.print("vertex name: "+ v.getName() + ": ");
             for(Edge e : v.getEdges()){
@@ -120,7 +119,7 @@ public class GraphImplementation{
         int eSize = rand.nextInt(10) + vSize - 1;
 
         //populates the graph with vertices named 1 to however many specified and also documents them in a list
-        LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+        LinkedList<Vertex> vertices = new LinkedList<>();
         for (int i = 0; i < vSize; i++) {
          	Vertex x = new Vertex(Integer.toString(i + 1));
         	ourGraph.AddVertex(x);
